@@ -25,7 +25,7 @@ What changed how I think about it: the estimate's **own** standard error matched
 Every variance reduction technique works by exploiting structure that plain Monte Carlo ignores, and the gain depends on how well that structure matches the payoff:
 
 - **Antithetic variates** use the symmetry of the normal distribution. 2× at the money, 24× deep in the money, almost nothing far out of the money.
-- **A control variate** is a linear regression in disguise: subtract the part of the payoff explained by something whose mean you know. With the stock as control: 7×. With the geometric Asian option, whose payoff is 0.9996-correlated with the arithmetic one: **1,800×**. The quality of the control is everything.
+- **A control variate** is a linear regression in disguise: subtract the part of the payoff explained by something whose mean you know. With the stock as control: 7×. With the geometric Asian option, whose payoff is 0.9996-correlated with the arithmetic one: up to **1,750×**. The quality of the control is everything.
 - **Sobol sequences** change the convergence rate itself, to roughly $1/N$, but only in low dimension.
 
 I also learned to compare methods by **variance × time**, not variance alone: a method that halves the variance but triples the run time is a loss.

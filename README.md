@@ -1,14 +1,16 @@
 # Monte Carlo option pricing engine
 
+[![Tests](https://github.com/mmerino90/mc-option-pricing/actions/workflows/tests.yml/badge.svg)](https://github.com/mmerino90/mc-option-pricing/actions/workflows/tests.yml)
+
 A computational finance project: pricing options by Monte Carlo in Python, with a multithreaded C++ core exposed through pybind11. Every estimator is checked against an analytical formula or a binomial tree.
 
 ## Highlights
 
 - **Convergence:** error falls like 1/√N (fitted slope −0.511), and 95% confidence intervals cover the true price 94.4% of the time.
-- **Variance reduction:** up to **1,800×** less variance on Asian options using the geometric Asian as control variate. Sobol quasi-Monte Carlo converges like **1/N**.
+- **Variance reduction:** up to **1,750×** less variance on Asian options using the geometric Asian as control variate. Sobol quasi-Monte Carlo converges like **1/N**.
 - **Greeks:** the pathwise method matches Black–Scholes delta and vega at every strike, with no bump size to tune.
 - **American options:** Longstaff–Schwartz regression prices the classic American put at **4.4775 ± 0.0092**, against 4.4779 from a binomial tree.
-- **C++:** **39–86×** faster than pure Python and up to **7×** faster than vectorised NumPy, with 45 unit tests across Python and C++.
+- **C++:** **39–86×** faster than pure Python and up to **7×** faster than vectorised NumPy, with 45 pytest cases (7 of them exercise the C++ extension).
 
 📖 **[What I learned building this](LEARNINGS.md)**: the ideas behind the numbers.
 
@@ -55,7 +57,7 @@ Pathwise gets both Greeks from the pricing simulation itself, with no bump size 
 
 ![exotics](results/phase4_exotics.png)
 
-- **Asian call (arithmetic average, 12 fixings).** It has no closed form. The geometric-average Asian does, and its payoff is 0.9996-correlated with the arithmetic one (left), so it works as a control variate. That cuts the variance **600–1,800×**.
+- **Asian call (arithmetic average, 12 fixings).** It has no closed form. The geometric-average Asian does, and its payoff is 0.9996-correlated with the arithmetic one (left), so it works as a control variate. That cuts the variance **600–1,750×**.
 - **Down-and-out barrier call.** Checking the barrier only on discrete dates misses crossings in between, so the price comes out too high (centre): a bias that more paths cannot remove. The Broadie–Glasserman–Kou shifted barrier predicts that bias. A Brownian-bridge correction removes it, already with 4 monitoring dates.
 - **American put via Longstaff–Schwartz.** Least-squares regression estimates the continuation value. It is fitted on one set of paths and priced on an independent one, like a train/test split. On the original paper's example it matches a 50-date Bermudan binomial tree within one standard error (e.g. 4.4775 ± 0.0092 vs 4.4779). A linear basis underfits and misprices by 0.06. The right panel shows the learned exercise boundary against the tree's.
 
